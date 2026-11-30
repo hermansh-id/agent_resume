@@ -46,6 +46,11 @@ The API will be available at `http://localhost:8000`. You can visit `http://loca
    docker run -p 8000:8000 --env-file .env agent-resume
    ```
 
+## Deployment
+
+- Google Cloud Run: [deployment_gcp.md](deployment_gcp.md)
+- AWS Lambda + ECR (free tier): [deployment_aws.md](deployment_aws.md)
+
 ## API Usage
 
 Example `POST` request to `/chat`:

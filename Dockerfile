@@ -23,6 +23,10 @@ COPY README.md ./
 RUN poetry config virtualenvs.create false \
     && poetry install --only main --no-interaction --no-ansi
 
+# AWS Lambda Web Adapter (no-op outside Lambda; lets this image run on Lambda)
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.9.1 /lambda-adapter /opt/extensions/lambda-adapter
+ENV AWS_LWA_PORT=8080
+
 # Expose the FastAPI port
 EXPOSE 8080
 
